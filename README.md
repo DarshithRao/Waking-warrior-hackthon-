@@ -1,16 +1,9 @@
 # GrowthOS: Autonomous Business Growth Operating System
 
 ## Executive Summary
-Scaling a business is a multi-dimensional challenge. Today's founders and executives face a fragmented landscape of siloed departments, disjointed software tools, and lagging feedback loops. Valuable growth opportunities are lost in the gap between high-level strategic decisions, marketing campaign execution, sales pipeline velocity, and unit economics constraints.
+GrowthOS is a complete, modular, and autonomous implementation of the **5D Framework (Discover, Design, Deliver, Develop, Dominate)**. Architected as a multi-agent system, GrowthOS addresses the structural barriers of business growth by integrating departments, calculating core metrics, and providing predictive analytics to help small-to-medium enterprises scale efficiently. 
 
-**GrowthOS** solves this by providing an autonomous, unified operating system modeled after the **5D Framework (Discover, Design, Deliver, Develop, Dominate)**. By establishing a collaborative, multi-agent orchestrator, GrowthOS bridges the divide between departmental functions:
-- **Finance (CFO)** guarantees capital efficiency, gross margins, and unit economic health.
-- **Marketing (CMO)** drives market acquisition strategies and audience qualification.
-- **Sales (VP Sales)** maximizes pipeline velocity and customer retention.
-- **Data Analyst** computes quantitative signals from telemetry databases.
-- **CEO** acts as the strategic orchestrator, unifying recommendations to optimize overall health.
-
-GrowthOS turns static databases into a living feedback loop. It computes **9 Core KPIs** (Business Health, Growth Score, Revenue Opportunity, Lead Score, Customer Health, Market Readiness, AI Recommendations, Risk Alerts, Executive Summary) to automate strategic analysis, identify operational risks before they become critical bottlenecks, and unlock hidden revenue vectors.
+By leveraging **FastAPI** for API routing, **LangGraph** for cycle state management, and **Supabase** for secure PostgreSQL telemetry, GrowthOS coordinates five specialized AI agents—the CEO, CMO (Marketing), VP of Sales, CFO (Finance), and Chief Data Analyst. The operating system continuously processes business data, calculates **9 Core KPIs**, and translates strategic advice into actionable checklists.
 
 ---
 
@@ -19,119 +12,99 @@ This project was architected, designed, and developed by Darshith Rao, the sole 
 
 ---
 
-## The 5D Framework Methodology
-GrowthOS structures business execution into five sequential, highly specialized operational phases:
-1. **Discover**: Performs deep structural audits of historical data, customer signups, and financial ledgers to map current baseline KPIs and identify immediate operational leaks.
-2. **Design**: Establishes custom growth campaign blueprints, calculates pricing elasticity, and defines precise customer persona mapping aligned with product-market fit.
-3. **Deliver**: Coordinates outbound execution, accelerates sales pipeline conversion velocity, and streamlines customer onboarding pathways.
-4. **Develop**: Audits unit economics (LTV:CAC, gross margins) to optimize operational efficiency, prune low-yield channels, and automate retention cycles.
-5. **Dominate**: Deploys viral marketing loops, scales organic distribution networks, and plans high-impact competitive market-share takeovers.
+## 5D Framework Implementation
+
+GrowthOS structures its business scaling pipeline into five distinct modules, mapping the entire business journey from initial onboarding to market leadership.
+
+### Discover: Data Ingestion & Onboarding
+The **Discover** module acts as the entrypoint for business telemetry. It facilitates onboarding through a structured FastAPI endpoint (`POST /api/business`), capturing parameters such as industry category, description, target audience, and annual revenue goals. Upon ingestion, the **Data Analyst Agent** audits the initial schema, while the **Finance Agent** establishes baseline revenue metrics. This data is written to Supabase to calculate a starting **Business Health Score** and highlight operational leakages before strategy formulation begins.
+
+### Design: Strategy Generation Engine
+The **Design** module represents the strategic engine of GrowthOS. During this phase, the **Marketing Agent** maps competitor footprints and defines optimal target buyer personas, while the **Finance Agent** calculates pricing elasticities and checks unit economics feasibility. The output is a collection of structured, priority-ranked **AI Recommendations** indicating the most efficient acquisition channels (e.g., SEO, paid media, organic growth loops).
+
+### Deliver: Workflow Execution
+The **Deliver** module turns strategies into execution. Focused on active pipeline acceleration, the **Sales Agent** optimizes conversion sequences (outbound cadences, call playbooks) and computes onboarding metrics, while the **Marketing Agent** schedules campaign recommendations. These recommendations are delivered as actionable tasks, providing the business owner with step-by-step guidance for pipeline conversions.
+
+### Develop: Measurement & Feedback Loop
+The **Develop** module implements a continuous improvement feedback loop. GrowthOS measures post-execution performance metrics written to the database. The **Finance Agent** audits actual Customer Acquisition Cost (CAC) against Lifetime Value (LTV), while the **Data Analyst Agent** conducts cohort churn analyses. If a metric degrades (e.g., Customer Health drops below threshold), the system automatically triggers a **Risk Alert** with specific mitigation tasks, ensuring the growth model remains capital-efficient.
+
+### Dominate: Owner KPI Dashboard Visibility
+The **Dominate** module synthesizes system outputs for the business owner. All metrics, logs, and historical trends are structured in a central dashboard showing the 9 core business KPIs:
+- **Business Health Score**: Consolidated index of overall operational health.
+- **Growth Score**: Speed and scaling velocity indicator.
+- **Revenue Opportunity**: Estimated untapped revenue streams.
+- **Lead Score**: Lead conversion quality score.
+- **Customer Health**: Retention and satisfaction index.
+- **Market Readiness**: Product-market fit score.
+- **AI Recommendations**: Structured list of priorities.
+- **Risk Alerts**: Warning indicators with mitigations.
+- **Executive Summary**: High-level narrative summary of the current stage.
 
 ---
 
-## Human-in-the-Loop (HITL) Guardrails
-While GrowthOS utilizes autonomous agentic logic to synthesize, analyze, and propose strategies, **human oversight remains a core architectural requirement**. The system does not execute financial transactions, adjust live ad spend, modify pricing plans, or deploy external marketing campaigns without explicit executive authorization.
-
-This human-in-the-loop design is vital for business safety:
-- **Risk Mitigation**: Prevents cascading AI errors or rogue optimization feedback loops (e.g., over-discounting to boost sales volume at the cost of gross margin).
-- **Compliance & Brand Guardrails**: Ensures marketing copy, outbound messaging, and expansion plans conform to brand standards, local regulations, and corporate policies.
-- **Strategic Direction**: Humans provide the qualitative context (e.g., changing market conditions, investor requirements) that numbers alone cannot represent.
-
-All agent recommendations are presented in the platform's action dashboard as pending directives, requiring the CEO (Human) to approve, modify, or reject them before final database write-backs or API execution.
+## Human-in-the-Loop (HITL) Gating
+While GrowthOS relies on autonomous agentic execution to ingest data, calculate KPIs, and map out growth actions, **all strategic executions across the 5D stages are gated by human approval**. The platform requires explicit authorization from the business owner (acting as the Human CEO) before modifying pricing structures, allocating live marketing budgets, or sending customer outreach campaigns. This safeguard guarantees operational safety, ensures brand compliance, and grounds AI decisions with real-world context.
 
 ---
 
 ## GrowthOS Proprietary Agentic Orchestration Flow
+The following diagram illustrates how the 5D Cycle is managed and coordinated by the Multi-Agent Core and the underlying infrastructure:
+
 ```mermaid
-graph TD
-    %% Define User Interface
-    subgraph Frontend ["Frontend Clients (Web/Mobile)"]
-        UI["React / Next.js SPA"]
-        Dash["KPI Dashboard"]
-        Controls["5D Action Controller"]
-    end
-
-    %% Define API Layer
-    subgraph APILayer ["API Routing & Service Layer (FastAPI)"]
-        API["FastAPI Gateway"]
-        Auth["Supabase JWT Auth Middleware"]
-        CORS["CORS Middleware"]
-    end
-
-    %% Define Multi-Agent Core
-    subgraph MultiAgentCore ["Autonomous Agent Core (LangGraph)"]
-        LG["LangGraph Agent Router"]
-        State["BGOSState (TypedDict / Pydantic)"]
+flowchart TD
+    subgraph Cycle ["5D Business Growth Cycle"]
+        Discover["1. Discover (Data Onboarding)"]
+        Design["2. Design (Strategy Engine)"]
+        Deliver["3. Deliver (Workflow Execution)"]
+        Develop["4. Develop (Feedback Loop)"]
+        Dominate["5. Dominate (KPI Dashboard)"]
         
-        %% Agents
+        Discover --> Design
+        Design --> Deliver
+        Deliver --> Develop
+        Develop --> Dominate
+        Dominate -->|Iterative Optimization| Discover
+    end
+
+    subgraph Agents ["Autonomous Agent Core (LangGraph)"]
         CEO["CEO Agent (Strategic Orchestrator)"]
-        MKT["Marketing Agent (CMO)"]
-        SAL["Sales Agent (VP Sales)"]
-        FIN["Finance Agent (CFO)"]
-        DA["Data Analyst Agent (Chief Analyst)"]
+        MKT["CMO Agent (Acquisition)"]
+        SAL["VP Sales Agent (Conversion)"]
+        FIN["CFO Agent (Unit Economics)"]
+        DA["Data Analyst Agent (Insights)"]
     end
 
-    %% Define Database Layer
-    subgraph DatabaseLayer ["Database Layer (Supabase)"]
-        DB[("PostgreSQL Database")]
-        RLS["Row-Level Security (RLS)"]
-        
-        T_Biz["businesses Table"]
-        T_State["business_state Table"]
-        T_Logs["agent_execution_logs Table"]
+    subgraph Infra ["System Infrastructure"]
+        Gate["Owner Approval (HITL Gateway)"]
+        FastAPI["FastAPI Backend"]
+        DB[("Supabase DB")]
     end
 
-    %% Flow Connections
-    UI -->|1. REST Requests / JWT Auth| API
-    API -->|2. Runs Node Workflows| LG
-    LG -->|3. Updates State| State
-    
-    %% Multi-agent routing loop depending on 5D phase
-    State -->|4. Input State| CEO
-    State -->|4. Input State| MKT
-    State -->|4. Input State| SAL
-    State -->|4. Input State| FIN
-    State -->|4. Input State| DA
-    
-    CEO -->|5. Strategic Output| State
-    MKT -->|5. Lead Metrics| State
-    SAL -->|5. Customer Health| State
-    FIN -->|5. Financial Metrics| State
-    DA -->|5. Schema & Queries| State
+    %% Phase execution agent connections
+    Discover -->|1. Run Audit| DA
+    Design -->|2. Formulate Strategy| MKT & FIN
+    Deliver -->|3. Accelerate Pipeline| SAL & MKT
+    Develop -->|4. Measure Metrics| FIN & DA
+    Dominate -->|5. Synthesize Summary| CEO
 
-    %% DB Storage and retrieval
-    API <-->|6. Write State & Telemetry| DB
-    DB --> RLS
-    RLS --> T_Biz
-    RLS --> T_State
-    RLS --> T_Logs
+    %% Infrastructure routing
+    FastAPI -->|Trigger Phase| Cycle
+    Cycle <-->|Read / Write State| DB
+    CEO -->|Drafts Strategy| Gate
+    Gate -->|Approved Actions| DB
     
-    %% Class Styles
-    style Frontend fill:#1E293B,stroke:#38BDF8,stroke-width:2px,color:#fff
-    style APILayer fill:#0F172A,stroke:#F43F5E,stroke-width:2px,color:#fff
-    style MultiAgentCore fill:#1E1B4B,stroke:#818CF8,stroke-width:2px,color:#fff
-    style DatabaseLayer fill:#064E3B,stroke:#34D399,stroke-width:2px,color:#fff
+    style Cycle fill:#1E293B,stroke:#38BDF8,stroke-width:2px,color:#fff
+    style Agents fill:#1E1B4B,stroke:#818CF8,stroke-width:2px,color:#fff
+    style Infra fill:#064E3B,stroke:#34D399,stroke-width:2px,color:#fff
 ```
 
 ---
 
-## The Agent Matrix
-
-| Agent ID | Role | Key KPI Responsibility | Primary Deliverable |
-| :--- | :--- | :--- | :--- |
-| **CEO** | Strategic Orchestrator | `Business Health Score`, `Growth Score`, `Executive Summary` | Unified strategy, stakeholder digests, final approvals |
-| **Marketing** | CMO / Acquisition | `Lead Score`, `Market Readiness` | Acquisition channel allocation, ad spend modeling |
-| **Sales** | VP Sales / Conversion | `Customer Health` | Conversion scripts, pipeline velocity playbooks |
-| **Finance** | CFO / Fiscal Allocator | `Revenue Opportunity` | Runway modeling, unit economics audit, budget caps |
-| **Data Analyst** | Chief Analyst / Telemetry | Database health, Log analysis | SQL cohort analysis, anomaly reports |
-
----
-
 ## Tech Stack
-- **State Machine Engine**: Python 3.10+, [LangGraph](https://github.com/langchain-ai/langgraph)
-- **API Gateway**: [FastAPI](https://fastapi.tiangolo.com/) (REST routes & Uvicorn server)
-- **Cloud Database & Auth**: [Supabase](https://supabase.com/) (PostgreSQL with RLS and schema enforcement)
-- **Data Validation**: [Pydantic v2](https://docs.pydantic.dev/) & Python `TypedDict`
+- **State Machine Core**: Python 3.10+, [LangGraph](https://github.com/langchain-ai/langgraph)
+- **API Routing Gateway**: [FastAPI](https://fastapi.tiangolo.com/) (REST Gateway)
+- **Database & Row-Level Security**: [Supabase](https://supabase.com/) (PostgreSQL backend)
+- **Data Validation**: [Pydantic v2](https://docs.pydantic.dev/) and Python `TypedDict`
 
 ---
 
@@ -148,7 +121,7 @@ Create a `.env` file in the root directory:
 SUPABASE_URL=https://your-supabase-project.supabase.co
 SUPABASE_KEY=your-supabase-service-role-key
 ```
-*(If left blank, the API runs in a standalone local mock database configuration).*
+*(If left blank, the API runs in a standalone local memory database).*
 
 ### 3. Run the Backend API
 Start the FastAPI server:
